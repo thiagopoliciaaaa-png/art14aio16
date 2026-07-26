@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#07120d" name="theme-color"/>
+<meta content="Material imersivo PMMA dos arts. 14 a 16 da Lei nº 14.751/2023, com progressão, quadros, ensino militar e missão gamificada com meta de 70%." name="description"/>
+<title>PMMA • Lei Orgânica Nacional • Arts. 14 a 16 • Missão Gamificada</title>
+<style>
+    :root {
+      color-scheme: dark;
+      --bg: #06100c;
+      --bg-2: #0a1711;
+      --surface: rgba(18, 38, 28, .80);
+      --surface-solid: #10261c;
+      --surface-2: #173326;
+      --surface-3: #1e4030;
+      --text: #f5f3ea;
+      --muted: #b9c7be;
+      --line: rgba(238, 231, 201, .15);
+      --gold: #e8bd58;
+      --gold-2: #ffdf88;
+      --green: #57d38c;
+      --green-2: #b4f2cb;
+      --red: #ff827e;
+      --blue: #7bc6ff;
+      --shadow: 0 24px 70px rgba(0,0,0,.36);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --header-h: 72px;
+      --sidebar-w: 286px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f2f0e7;
+      --bg-2: #e8ecdf;
+      --surface: rgba(255,255,255,.86);
+      --surface-solid: #ffffff;
+      --surface-2: #eef5ec;
+      --surface-3: #e1eee5;
+      --text: #15221b;
+      --muted: #58665d;
+      --line: rgba(28, 55, 39, .15);
+      --gold: #9b6c00;
+      --gold-2: #7b5500;
+      --green: #167a43;
+      --green-2: #245c3a;
+      --red: #a73232;
+      --blue: #1a5f91;
+      --shadow: 0 22px 65px rgba(31, 51, 39, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 18px); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(87,211,140,.13), transparent 31rem),
+        radial-gradient(circle at 88% 10%, rgba(232,189,88,.11), transparent 27rem),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      background-image:
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+      z-index: -1;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    ::selection { background: rgba(232,189,88,.34); color: var(--text); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: -60px;
+      z-index: 9999;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #142017;
+      font-weight: 900;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    .topbar-inner {
+      width: min(100% - 28px, 1500px);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #0d1a12;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: 0 8px 24px rgba(232,189,88,.22);
+      flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong { display:block; font-size: .92rem; letter-spacing:.05em; text-transform:uppercase; }
+    .brand-copy small { display:block; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .top-progress {
+      margin-left: auto;
+      min-width: 180px;
+      max-width: 290px;
+      width: 22vw;
+      display: grid;
+      gap: 5px;
+    }
+    .top-progress-row { display:flex; justify-content:space-between; color:var(--muted); font-size:.74rem; }
+    .progress-track { height: 6px; border-radius:999px; background:var(--line); overflow:hidden; }
+    .progress-bar { height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--gold)); border-radius:999px; transition:width .18s ease; }
+
+    .toolbar { display:flex; gap:8px; }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display:grid;
+      place-items:center;
+      border-radius:13px;
+      border:1px solid var(--line);
+      background:var(--surface);
+      cursor:pointer;
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .icon-btn:hover { transform:translateY(-2px); border-color:rgba(232,189,88,.5); background:var(--surface-2); }
+    .icon-btn svg { width:20px; height:20px; }
+
+    .shell {
+      width: min(100% - 28px, 1500px);
+      margin: 0 auto;
+      padding-top: calc(var(--header-h) + 22px);
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 18px);
+      height: calc(100vh - var(--header-h) - 36px);
+      overflow:auto;
+      padding: 18px;
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:var(--surface);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .sidebar::-webkit-scrollbar { width:8px; }
+    .sidebar::-webkit-scrollbar-thumb { background:var(--line); border-radius:999px; }
+    .sidebar-label { color:var(--gold); font-size:.72rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    .sidebar h2 { margin:6px 0 14px; font-size:1.14rem; }
+    .search-wrap { position:relative; margin-bottom:14px; }
+    .search-wrap svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:17px; height:17px; color:var(--muted); }
+    .search-input {
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--surface-solid);
+      color:var(--text);
+      padding:10px 12px 10px 37px;
+      outline:none;
+    }
+    .search-input:focus { border-color:var(--gold); box-shadow:0 0 0 4px rgba(232,189,88,.1); }
+    .nav-list { list-style:none; padding:0; margin:0; display:grid; gap:5px; }
+    .nav-link {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      padding:9px 10px;
+      border-radius:11px;
+      text-decoration:none;
+      color:var(--muted);
+      font-size:.88rem;
+      border:1px solid transparent;
+      transition:.18s ease;
+    }
+    .nav-link::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--line); flex:0 0 auto; }
+    .nav-link:hover { color:var(--text); background:var(--surface-2); }
+    .nav-link.active { color:var(--text); background:linear-gradient(90deg,rgba(87,211,140,.14),rgba(232,189,88,.08)); border-color:rgba(87,211,140,.25); }
+    .nav-link.active::before { background:var(--gold); box-shadow:0 0 0 4px rgba(232,189,88,.12); }
+    .sidebar-footer { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:.78rem; }
+    .kbd { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; background:var(--surface-solid); font-size:.7rem; font-weight:800; }
+
+    main { min-width:0; padding-bottom:100px; }
+    .section { scroll-margin-top: calc(var(--header-h) + 16px); margin-bottom:28px; }
+    .panel {
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      background:var(--surface);
+      backdrop-filter:blur(16px);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .panel-body { padding:clamp(22px,4vw,44px); }
+
+    .hero {
+      position:relative;
+      min-height:640px;
+      display:grid;
+      align-items:center;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .hero::before {
+      content:"";
+      position:absolute;
+      inset:-20%;
+      z-index:-3;
+      background:
+        radial-gradient(circle at 72% 26%, rgba(232,189,88,.22), transparent 20rem),
+        radial-gradient(circle at 28% 48%, rgba(87,211,140,.18), transparent 24rem),
+        conic-gradient(from 210deg at 70% 56%, transparent, rgba(87,211,140,.10), transparent 38%);
+      animation:drift 18s linear infinite alternate;
+    }
+    .hero::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-2;
+      background:
+        linear-gradient(90deg, color-mix(in srgb,var(--surface-solid) 96%,transparent) 0 51%, transparent 82%),
+        repeating-linear-gradient(132deg, transparent 0 40px, rgba(255,255,255,.018) 40px 41px);
+    }
+    .hero-grid { display:grid; grid-template-columns:1.06fr .94fr; gap:26px; align-items:center; }
+    .eyebrow { display:inline-flex; gap:8px; align-items:center; color:var(--gold-2); text-transform:uppercase; letter-spacing:.15em; font-size:.72rem; font-weight:900; }
+    .eyebrow::before { content:""; width:28px; height:2px; background:var(--gold); }
+    .hero h1 { margin:14px 0 14px; max-width:830px; font-size:clamp(2.65rem,6vw,5.9rem); line-height:.94; letter-spacing:-.058em; }
+    .hero h1 span { color:var(--gold); }
+    .hero-lead { max-width:760px; font-size:clamp(1rem,1.4vw,1.22rem); color:var(--muted); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:26px; }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      min-height:46px;
+      padding:0 18px;
+      border-radius:13px;
+      border:1px solid var(--line);
+      text-decoration:none;
+      cursor:pointer;
+      font-weight:850;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#172015; border-color:transparent; box-shadow:0 13px 32px rgba(232,189,88,.2); }
+    .btn-secondary { background:var(--surface-solid); }
+    .btn svg { width:18px; height:18px; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+    .pill { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(0,0,0,.08); font-size:.78rem; color:var(--muted); }
+    .pill b { color:var(--text); }
+    .credit-line { margin-top:18px; color:var(--muted); font-size:.82rem; }
+    .credit-line strong { color:var(--gold-2); }
+
+    .soldier-stage {
+      position:relative;
+      min-height:510px;
+      display:grid;
+      place-items:center;
+    }
+    .soldier-stage::before {
+      content:"";
+      position:absolute;
+      width:min(470px,94%);
+      aspect-ratio:1;
+      border-radius:50%;
+      border:1px solid rgba(232,189,88,.22);
+      box-shadow:0 0 0 42px rgba(87,211,140,.035), 0 0 0 84px rgba(232,189,88,.022);
+    }
+    .soldier-svg { width:min(500px,100%); height:auto; position:relative; z-index:2; filter:drop-shadow(0 35px 34px rgba(0,0,0,.35)); }
+    .hero-badge {
+      position:absolute;
+      z-index:3;
+      min-width:145px;
+      padding:11px 13px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:color-mix(in srgb,var(--surface-solid) 90%,transparent);
+      box-shadow:0 14px 35px rgba(0,0,0,.22);
+      backdrop-filter:blur(14px);
+      font-size:.78rem;
+    }
+    .hero-badge strong { display:block; color:var(--gold-2); font-size:.9rem; }
+    .hero-badge.b1 { top:10%; left:0; }
+    .hero-badge.b2 { top:31%; right:0; }
+    .hero-badge.b3 { bottom:18%; left:1%; }
+    .hero-badge.b4 { right:2%; bottom:5%; }
+
+    .section-heading { display:grid; gap:7px; margin-bottom:22px; }
+    .section-heading .index { color:var(--gold); font-weight:950; letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; }
+    .section-heading h2 { margin:0; font-size:clamp(1.8rem,3.3vw,3rem); line-height:1.05; letter-spacing:-.035em; }
+    .section-heading p { margin:0; max-width:820px; color:var(--muted); }
+
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .card {
+      border:1px solid var(--line);
+      border-radius:var(--radius-lg);
+      background:var(--surface-solid);
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(var(--gold),var(--green)); opacity:.72; }
+    .card-icon { width:44px; height:44px; border-radius:13px; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); margin-bottom:14px; color:var(--gold-2); font-weight:950; }
+    .card h3 { margin:0 0 8px; font-size:1.08rem; }
+    .card p { margin:0; color:var(--muted); }
+    .card .micro { margin-top:12px; font-size:.78rem; color:var(--green-2); font-weight:800; }
+
+    .law-box {
+      position:relative;
+      padding:28px 26px 26px 30px;
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(232,189,88,.28);
+      background:linear-gradient(135deg,rgba(232,189,88,.10),transparent 50%),var(--surface-solid);
+      font-family:var(--serif);
+      font-size:clamp(1rem,1.6vw,1.16rem);
+      line-height:1.78;
+    }
+    .law-box::before { content:"LEI SECA"; position:absolute; top:0; right:18px; transform:translateY(-50%); padding:5px 10px; border-radius:999px; background:var(--gold); color:#132016; font-family:var(--font); font-size:.67rem; font-weight:950; letter-spacing:.12em; }
+    .law-box mark { background:rgba(232,189,88,.21); color:inherit; padding:0 .18em; border-radius:.2em; }
+    .law-note { margin-top:10px; color:var(--muted); font-family:var(--font); font-size:.78rem; font-style:italic; }
+
+    .callout {
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:13px;
+      align-items:start;
+      padding:17px 18px;
+      border-radius:15px;
+      border:1px solid var(--line);
+      background:var(--surface-2);
+    }
+    .callout + .callout { margin-top:10px; }
+    .callout-icon { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:rgba(232,189,88,.12); color:var(--gold-2); font-weight:950; }
+    .callout h3 { margin:0 0 4px; font-size:.96rem; }
+    .callout p { margin:0; color:var(--muted); font-size:.9rem; }
+    .callout.alert { border-color:rgba(255,130,126,.28); }
+    .callout.alert .callout-icon { color:var(--red); background:rgba(255,130,126,.12); }
+    .callout.success { border-color:rgba(87,211,140,.28); }
+    .callout.success .callout-icon { color:var(--green); background:rgba(87,211,140,.12); }
+
+    .formula {
+      margin-top:16px;
+      padding:18px;
+      border-radius:15px;
+      border:1px dashed rgba(232,189,88,.42);
+      background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.07));
+      text-align:center;
+      font-weight:950;
+      letter-spacing:.02em;
+    }
+
+    .compare {
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .compare-card { padding:22px; border-radius:18px; border:1px solid var(--line); background:var(--surface-solid); }
+    .compare-card h3 { margin:0 0 7px; }
+    .compare-card p { color:var(--muted); margin:0; }
+    .compare-card .tag { display:inline-flex; margin-bottom:12px; padding:5px 8px; border-radius:999px; background:rgba(87,211,140,.1); color:var(--green-2); font-size:.7rem; font-weight:900; text-transform:uppercase; letter-spacing:.12em; }
+    .compare-card.gold .tag { background:rgba(232,189,88,.12); color:var(--gold-2); }
+    .compare-vs { align-self:center; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); font-weight:950; color:var(--gold); }
+
+    .timeline { position:relative; display:grid; gap:12px; }
+    .timeline::before { content:""; position:absolute; left:18px; top:18px; bottom:18px; width:2px; background:linear-gradient(var(--gold),var(--green)); opacity:.55; }
+    .timeline-item { position:relative; display:grid; grid-template-columns:38px 1fr; gap:13px; align-items:start; }
+    .timeline-dot { width:38px; height:38px; z-index:1; border-radius:12px; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); color:var(--gold); font-weight:950; }
+    .timeline-content { padding:14px 16px; border:1px solid var(--line); border-radius:15px; background:var(--surface-solid); }
+    .timeline-content h3 { margin:0 0 4px; font-size:.98rem; }
+    .timeline-content p { margin:0; color:var(--muted); font-size:.88rem; }
+
+    .case-study {
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(87,211,140,.08),rgba(232,189,88,.06)),var(--surface-solid);
+      overflow:hidden;
+    }
+    .case-head { padding:22px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; align-items:flex-start; }
+    .case-head h3 { margin:0 0 5px; font-size:1.35rem; }
+    .case-head p { margin:0; color:var(--muted); }
+    .case-tag { flex:0 0 auto; padding:7px 10px; border-radius:999px; background:rgba(232,189,88,.11); color:var(--gold-2); font-size:.74rem; font-weight:900; }
+    .case-body { padding:22px 24px; }
+
+    .scenario-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .scenario-btn {
+      text-align:left;
+      min-height:110px;
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:var(--surface-solid);
+      cursor:pointer;
+      transition:.18s ease;
+    }
+    .scenario-btn:hover, .scenario-btn.active { transform:translateY(-2px); border-color:var(--gold); background:linear-gradient(135deg,rgba(232,189,88,.10),rgba(87,211,140,.06)),var(--surface-solid); }
+    .scenario-btn strong { display:block; color:var(--gold-2); margin-bottom:5px; }
+    .scenario-btn span { color:var(--muted); font-size:.86rem; }
+    .scenario-result { margin-top:14px; min-height:126px; padding:20px; border-radius:17px; border:1px solid var(--line); background:var(--surface-2); }
+    .scenario-result small { color:var(--gold); font-weight:950; text-transform:uppercase; letter-spacing:.13em; }
+    .scenario-result h3 { margin:8px 0 6px; }
+    .scenario-result p { margin:0; color:var(--muted); }
+
+    details { border:1px solid var(--line); border-radius:14px; background:var(--surface-solid); overflow:hidden; }
+    details + details { margin-top:10px; }
+    summary { cursor:pointer; list-style:none; padding:15px 17px; font-weight:850; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; background:var(--surface-2); color:var(--gold); transition:transform .18s ease; }
+    details[open] summary::after { transform:rotate(45deg); }
+    .details-content { padding:0 17px 17px; color:var(--muted); }
+
+    .cheat-table { width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border:1px solid var(--line); border-radius:16px; }
+    .cheat-table th, .cheat-table td { padding:13px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+    .cheat-table th { background:var(--surface-2); font-size:.75rem; text-transform:uppercase; letter-spacing:.11em; color:var(--gold-2); }
+    .cheat-table td { background:var(--surface-solid); font-size:.88rem; }
+    .cheat-table tr:last-child td { border-bottom:0; }
+
+    .quiz-toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .score { display:flex; align-items:center; gap:10px; padding:8px 11px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); font-size:.82rem; }
+    .score strong { color:var(--gold); }
+    .quiz-list { display:grid; gap:13px; }
+    .quiz-item { border:1px solid var(--line); border-radius:17px; background:var(--surface-solid); padding:18px; }
+    .quiz-q { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; }
+    .quiz-num { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); font-weight:950; color:var(--gold); }
+    .quiz-q p { margin:0; font-weight:750; }
+    .quiz-actions { display:flex; gap:8px; margin:14px 0 0 46px; flex-wrap:wrap; }
+    .quiz-btn { border:1px solid var(--line); background:var(--surface-2); padding:8px 13px; border-radius:10px; cursor:pointer; font-weight:850; }
+    .quiz-btn:hover { border-color:var(--gold); }
+    .quiz-btn.selected { background:rgba(232,189,88,.13); border-color:var(--gold); }
+    .feedback { margin:12px 0 0 46px; padding:12px; border-radius:12px; display:none; font-size:.88rem; }
+    .feedback.show { display:block; }
+    .feedback.ok { background:rgba(87,211,140,.10); border:1px solid rgba(87,211,140,.28); color:var(--green-2); }
+    .feedback.no { background:rgba(255,130,126,.09); border:1px solid rgba(255,130,126,.28); color:#ffc1bf; }
+    html[data-theme="light"] .feedback.no { color:#7c2424; }
+
+    .flash-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .flashcard { min-height:190px; perspective:900px; cursor:pointer; }
+    .flash-inner { position:relative; width:100%; height:100%; min-height:190px; transition:transform .55s cubic-bezier(.2,.7,.2,1); transform-style:preserve-3d; }
+    .flashcard.flipped .flash-inner { transform:rotateY(180deg); }
+    .flash-face { position:absolute; inset:0; backface-visibility:hidden; border:1px solid var(--line); border-radius:18px; background:var(--surface-solid); padding:20px; display:flex; flex-direction:column; justify-content:space-between; }
+    .flash-back { transform:rotateY(180deg); background:linear-gradient(145deg,rgba(87,211,140,.12),rgba(232,189,88,.08)),var(--surface-solid); }
+    .flash-face small { color:var(--gold); font-weight:950; text-transform:uppercase; letter-spacing:.12em; }
+    .flash-face h3 { margin:10px 0 0; line-height:1.12; }
+    .flash-face p { margin:8px 0 0; color:var(--muted); }
+    .flash-hint { color:var(--muted); font-size:.74rem; }
+
+    .footer-card { text-align:center; padding:38px; }
+    .footer-card strong { display:block; font-size:1.24rem; }
+    .footer-card p { color:var(--muted); margin:7px auto 0; max-width:720px; }
+    .signature { margin-top:18px; display:inline-flex; align-items:center; gap:10px; padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface-solid); font-weight:900; }
+    .signature span { color:var(--gold); }
+
+    .toast {
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:100;
+      max-width:min(420px,calc(100vw - 36px));
+      padding:13px 15px;
+      border-radius:13px;
+      border:1px solid var(--line);
+      background:var(--surface-solid);
+      box-shadow:var(--shadow);
+      transform:translateY(130%);
+      opacity:0;
+      transition:.28s ease;
+    }
+    .toast.show { transform:translateY(0); opacity:1; }
+    .mobile-menu { display:none; }
+    .hidden-search { display:none !important; }
+
+    @keyframes drift { to { transform:translate3d(3%,2%,0) rotate(3deg); } }
+    @keyframes pulse { 50% { transform:scale(1.05); opacity:.88; } }
+
+    @media (max-width:1100px) {
+      .shell { grid-template-columns:1fr; }
+      .sidebar { position:fixed; left:14px; right:14px; top:calc(var(--header-h) + 10px); height:auto; max-height:calc(100vh - var(--header-h) - 26px); z-index:45; transform:translateY(-130%); opacity:0; transition:.25s ease; }
+      .sidebar.open { transform:translateY(0); opacity:1; }
+      .mobile-menu { display:grid; }
+      .hero-grid { grid-template-columns:1fr; }
+      .soldier-stage { min-height:470px; }
+      .hero::after { background:linear-gradient(180deg,color-mix(in srgb,var(--surface-solid) 94%,transparent) 0 53%,transparent 88%); }
+      .top-progress { display:none; }
+    }
+
+    @media (max-width:800px) {
+      :root { --header-h:64px; }
+      .topbar-inner { width:min(100% - 18px,1500px); }
+      .brand-copy small { max-width:170px; }
+      .shell { width:min(100% - 16px,1500px); padding-top:calc(var(--header-h) + 14px); }
+      .panel-body { padding:20px; }
+      .hero { min-height:auto; }
+      .hero h1 { font-size:clamp(2.45rem,13vw,4.4rem); }
+      .grid-2, .grid-3, .grid-4, .scenario-buttons, .flash-grid { grid-template-columns:1fr; }
+      .compare { grid-template-columns:1fr; }
+      .compare-vs { margin:auto; }
+      .law-box { padding:24px 18px 20px; }
+      .hero-badge { min-width:124px; font-size:.7rem; }
+      .hero-badge strong { font-size:.8rem; }
+      .cheat-table { display:block; overflow-x:auto; }
+    }
+
+    @media (max-width:500px) {
+      .brand-copy strong { font-size:.76rem; }
+      .brand-copy small { display:none; }
+      .hero-actions .btn { width:100%; }
+      .hero-meta { display:grid; grid-template-columns:1fr 1fr; }
+      .pill { justify-content:center; }
+      .soldier-stage { min-height:390px; }
+      .hero-badge.b1 { top:3%; left:0; }
+      .hero-badge.b2 { top:28%; right:0; }
+      .hero-badge.b3 { bottom:18%; left:0; }
+      .hero-badge.b4 { bottom:2%; right:0; }
+      .quiz-actions, .feedback { margin-left:0; }
+      .quiz-q { grid-template-columns:1fr; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.001ms !important; }
+    }
+
+    @media print {
+      :root { --text:#111; --muted:#444; --surface-solid:#fff; --surface:#fff; --surface-2:#f1f1f1; --line:#ccc; --gold:#7c5a00; --green:#1f6e41; }
+      body { background:#fff !important; color:#111; }
+      body::before,.topbar,.sidebar,.soldier-stage,.hero-actions,.quiz-actions,.toast { display:none !important; }
+      .shell { display:block; width:100%; padding:0; }
+      main { padding:0; }
+      .panel,.card,.law-box,.callout,details,.quiz-item,.flash-face,.case-study { box-shadow:none !important; backdrop-filter:none !important; break-inside:avoid; }
+      .hero { min-height:auto; }
+      .hero::before,.hero::after { display:none; }
+      .hero-grid { display:block; }
+      .section { margin-bottom:14px; }
+      .flashcard { min-height:auto; }
+      .flash-inner { transform:none !important; min-height:auto; }
+      .flash-face { position:static; backface-visibility:visible; }
+      .flash-back { transform:none; margin-top:6px; }
+    }
+  
+
+    .hero-badge.b5 { left:2%; bottom:2%; }
+    .hero-badge.b6 { right:1%; top:53%; }
+    .law-box .inciso { display:block; margin-top:12px; padding-left:1.35rem; text-indent:-1.35rem; }
+    .logic-strip { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin-top:18px; padding:16px; border-radius:16px; border:1px dashed rgba(232,189,88,.42); background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.06)); font-weight:900; }
+    .logic-strip .token { padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface-solid); color:var(--gold-2); }
+    .logic-strip .arrow { color:var(--green); font-size:1.1rem; }
+    .calendar-demo { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .calendar-demo div { padding:14px 8px; text-align:center; border-radius:14px; border:1px solid var(--line); background:var(--surface-solid); }
+    .calendar-demo strong { display:block; color:var(--gold-2); font-size:1.15rem; }
+    .calendar-demo span { display:block; margin-top:4px; color:var(--muted); font-size:.78rem; }
+    .calendar-demo .start { border-color:rgba(87,211,140,.45); box-shadow:inset 0 0 0 1px rgba(87,211,140,.15); }
+    .split-rule { display:grid; grid-template-columns:1fr auto 1fr; gap:14px; align-items:stretch; margin-top:18px; }
+    .split-rule .mid { align-self:center; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); color:var(--gold); font-weight:950; }
+    .rule-card { padding:20px; border-radius:18px; border:1px solid var(--line); background:var(--surface-solid); }
+    .rule-card h3 { margin:0 0 7px; }
+    .rule-card p { margin:0; color:var(--muted); }
+    .rule-card strong { color:var(--gold-2); }
+    .decision-flow { display:grid; gap:12px; margin-top:18px; }
+    .decision-flow .step { display:grid; grid-template-columns:48px 1fr; gap:13px; align-items:center; padding:15px; border-radius:16px; border:1px solid var(--line); background:var(--surface-solid); }
+    .decision-flow .n { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#142017; font-weight:950; }
+    .decision-flow h3 { margin:0 0 3px; font-size:.98rem; }
+    .decision-flow p { margin:0; color:var(--muted); font-size:.88rem; }
+    @media (max-width:780px) {
+      .calendar-demo { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .split-rule { grid-template-columns:1fr; }
+      .split-rule .mid { margin:auto; }
+      .hero-badge.b5,.hero-badge.b6 { display:none; }
+    }
+
+    .law-paragraph { display:block; margin-top:12px; }
+    .law-paragraph:first-child { margin-top:0; }
+    .law-amendment { display:block; margin-top:8px; color:var(--muted); font-family:var(--font); font-size:.78rem; font-style:italic; }
+    .revoked-line { display:block; margin-top:12px; padding:10px 12px; border-left:3px solid var(--red); border-radius:8px; background:rgba(255,130,126,.08); font-family:var(--font); color:var(--red); font-weight:900; }
+    .update-banner { margin-top:18px; padding:18px; border-radius:17px; border:1px solid rgba(232,189,88,.35); background:linear-gradient(135deg,rgba(232,189,88,.14),rgba(87,211,140,.08)); }
+    .update-banner strong { display:block; color:var(--gold-2); font-size:1.04rem; margin-bottom:5px; }
+    .update-banner p { margin:0; color:var(--muted); }
+    .stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .stat { padding:18px; border:1px solid var(--line); border-radius:17px; background:var(--surface-solid); text-align:center; }
+    .stat strong { display:block; color:var(--gold-2); font-size:clamp(1.6rem,3vw,2.35rem); line-height:1; }
+    .stat span { display:block; margin-top:8px; color:var(--muted); font-size:.82rem; }
+    .memory-chain { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin-top:18px; padding:18px; border:1px dashed rgba(232,189,88,.42); border-radius:16px; background:linear-gradient(90deg,rgba(232,189,88,.08),rgba(87,211,140,.06)); }
+    .memory-chain .step-token { padding:9px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-solid); color:var(--gold-2); font-weight:900; }
+    .memory-chain .arrow { color:var(--green); font-weight:950; }
+    .check-list { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:9px; }
+    .check-list li { position:relative; padding:11px 13px 11px 42px; border:1px solid var(--line); border-radius:13px; background:var(--surface-solid); color:var(--muted); }
+    .check-list li::before { content:'✓'; position:absolute; left:13px; top:10px; width:22px; height:22px; display:grid; place-items:center; border-radius:7px; background:rgba(87,211,140,.12); color:var(--green); font-weight:950; }
+    .source-note { margin-top:18px; padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:.82rem; }
+    .ig-highlight { color:var(--gold-2); font-weight:950; letter-spacing:.03em; }
+    .mini-table { width:100%; border-collapse:separate; border-spacing:0; margin-top:18px; overflow:hidden; border:1px solid var(--line); border-radius:16px; }
+    .mini-table th,.mini-table td { padding:13px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+    .mini-table th { background:var(--surface-2); color:var(--gold-2); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; }
+    .mini-table td { background:var(--surface-solid); font-size:.88rem; }
+    .mini-table tr:last-child td { border-bottom:0; }
+    @media(max-width:800px){ .stat-grid{grid-template-columns:1fr;} }
+
+
+    .focus-card{margin-top:22px;padding:20px;border:1px solid rgba(232,189,88,.38);border-radius:22px;background:linear-gradient(145deg,rgba(232,189,88,.14),rgba(87,211,140,.09));box-shadow:inset 0 0 0 1px rgba(255,255,255,.025)}
+    .focus-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.focus-kicker{color:var(--gold-2);font-size:.72rem;font-weight:950;letter-spacing:.16em;text-transform:uppercase}.focus-card h2{margin:3px 0 0;font-size:1.08rem}.timer-display{margin:12px 0 14px;font-variant-numeric:tabular-nums;font-size:clamp(3.1rem,8vw,5.9rem);line-height:.92;font-weight:1000;letter-spacing:-.06em;color:var(--gold-2);text-shadow:0 10px 35px rgba(232,189,88,.16)}
+    .timer-controls,.timer-presets{display:flex;flex-wrap:wrap;gap:9px}.timer-controls button,.timer-presets button{border:1px solid var(--line);border-radius:12px;background:var(--surface-solid);padding:10px 13px;cursor:pointer;font-weight:900;transition:.18s ease}.timer-controls button:hover,.timer-presets button:hover{transform:translateY(-2px);border-color:rgba(232,189,88,.55)}.timer-controls .primary{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#142017;border-color:transparent}.timer-presets{margin-top:10px}.timer-presets button.active{border-color:var(--green);color:var(--green);background:rgba(87,211,140,.09)}
+    .timer-status{margin-top:10px;color:var(--muted);font-size:.82rem}.timer-ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:5px solid var(--line);border-top-color:var(--gold);color:var(--gold-2);font-weight:950;flex:0 0 auto}.timer-ring.running{animation:spin 1.15s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.route-step{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surface-solid)}.route-step b{display:block;color:var(--gold-2);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}.route-step strong{display:block;margin:4px 0 5px}.route-step p{margin:0;color:var(--muted);font-size:.82rem}
+    .age-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.age-column{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface-solid)}.age-column h3{margin:0 0 12px}.age-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.age-row:first-of-type{border-top:0}.age-row span{color:var(--muted)}.age-row strong{color:var(--gold-2);white-space:nowrap}
+    .cause-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.cause-card{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface-solid)}.cause-card .roman{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 10px;border-radius:11px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#142017;font-weight:950}.cause-card h3{margin:10px 0 5px}.cause-card p{margin:0;color:var(--muted);font-size:.86rem}.cause-card.no-nexus{border-color:rgba(255,130,126,.35);background:linear-gradient(145deg,var(--surface-solid),rgba(255,130,126,.06))}
+    .result-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.result-box{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface-solid)}.result-box.good{border-color:rgba(87,211,140,.38)}.result-box.warn{border-color:rgba(255,130,126,.35)}.result-box small{font-weight:950;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.result-box h3{margin:6px 0}.result-box .big-result{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:1000;color:var(--gold-2)}.result-box ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+    .legal-note{margin-top:16px;padding:16px 18px;border-radius:16px;border:1px solid rgba(123,198,255,.28);background:rgba(123,198,255,.07)}.legal-note strong{color:var(--blue)}.legal-note p{margin:4px 0 0;color:var(--muted)}
+    .mini-flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.mini-flow span{padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-solid);font-weight:900}.mini-flow i{font-style:normal;color:var(--green);font-weight:1000}
+    @media(max-width:900px){.route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.age-board,.cause-grid,.result-split{grid-template-columns:1fr}}
+    @media(max-width:520px){.route-grid{grid-template-columns:1fr}.focus-top{align-items:center}.timer-ring{width:48px;height:48px}.timer-controls button,.timer-presets button{flex:1}.timer-display{font-size:3.35rem}}
+
+
+    /* ===== LEI SECA COMENTADA — VERSÃO APERFEIÇOADA ===== */
+    .annotated-law { display:grid; gap:14px; }
+    .law-unit {
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:var(--surface-solid);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+    }
+    .law-unit::before {
+      content:"";
+      position:absolute;
+      inset:0 auto 0 0;
+      width:4px;
+      background:linear-gradient(var(--gold),var(--green));
+    }
+    .law-unit.caput::before { width:6px; background:linear-gradient(var(--gold-2),var(--gold)); }
+    .law-unit.no-nexus::before { background:linear-gradient(var(--red),var(--gold)); }
+    .law-unit.special::before { background:linear-gradient(var(--blue),var(--green)); }
+    .law-text {
+      position:relative;
+      padding:23px 24px 20px 29px;
+      font-family:var(--serif);
+      font-size:clamp(.98rem,1.5vw,1.12rem);
+      line-height:1.78;
+      background:linear-gradient(135deg,rgba(232,189,88,.075),transparent 52%);
+    }
+    .law-unit.caput .law-text { padding-top:28px; }
+    .law-unit.caput .law-text::after {
+      content:"LEI SECA";
+      position:absolute;
+      top:10px;
+      right:14px;
+      padding:4px 9px;
+      border-radius:999px;
+      background:rgba(232,189,88,.14);
+      color:var(--gold-2);
+      font-family:var(--font);
+      font-size:.62rem;
+      font-weight:950;
+      letter-spacing:.13em;
+    }
+    .law-text mark { background:rgba(232,189,88,.22); color:inherit; padding:0 .18em; border-radius:.2em; }
+    .law-ref {
+      display:inline-grid;
+      place-items:center;
+      min-width:38px;
+      min-height:30px;
+      margin-right:7px;
+      padding:3px 9px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--gold-2),var(--gold));
+      color:#142017;
+      font-family:var(--font);
+      font-size:.76rem;
+      font-weight:1000;
+      vertical-align:middle;
+    }
+    .law-unit.no-nexus .law-ref { background:linear-gradient(135deg,#ffb0ad,var(--red)); }
+    .law-unit.special .law-ref { background:linear-gradient(135deg,#bde4ff,var(--blue)); }
+    .amendment-line {
+      display:block;
+      margin-top:8px;
+      color:var(--muted);
+      font-family:var(--font);
+      font-size:.76rem;
+      font-style:italic;
+    }
+    .prof-comment {
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:13px;
+      align-items:start;
+      padding:16px 20px 18px 24px;
+      border-top:1px solid var(--line);
+      background:linear-gradient(90deg,rgba(87,211,140,.07),rgba(123,198,255,.035));
+    }
+    .prof-comment.alert { background:linear-gradient(90deg,rgba(255,130,126,.08),rgba(232,189,88,.04)); }
+    .comment-badge {
+      min-width:38px;
+      height:38px;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      border:1px solid rgba(87,211,140,.25);
+      background:rgba(87,211,140,.11);
+      color:var(--green);
+      font-weight:1000;
+    }
+    .prof-comment.alert .comment-badge { border-color:rgba(255,130,126,.25); background:rgba(255,130,126,.1); color:var(--red); }
+    .comment-copy strong { display:block; margin-bottom:3px; color:var(--green-2); font-size:.83rem; letter-spacing:.08em; text-transform:uppercase; }
+    .prof-comment.alert .comment-copy strong { color:var(--red); }
+    .comment-copy p { margin:0; color:var(--muted); font-size:.91rem; }
+    .comment-copy p + p { margin-top:7px; }
+    .comment-copy b { color:var(--text); }
+    .joint-explanation {
+      margin-top:18px;
+      padding:20px;
+      border:1px solid rgba(123,198,255,.26);
+      border-radius:18px;
+      background:linear-gradient(135deg,rgba(123,198,255,.08),rgba(87,211,140,.055));
+    }
+    .joint-explanation .joint-label { color:var(--blue); font-size:.72rem; font-weight:950; letter-spacing:.14em; text-transform:uppercase; }
+    .joint-explanation h3 { margin:5px 0 7px; }
+    .joint-explanation p { margin:0; color:var(--muted); }
+    .joint-explanation p + p { margin-top:8px; }
+
+    .salary-decision {
+      margin-top:20px;
+      padding:22px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:linear-gradient(145deg,rgba(87,211,140,.075),rgba(232,189,88,.06)),var(--surface-solid);
+    }
+    .salary-decision-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:16px; }
+    .salary-decision-head h3 { margin:0 0 4px; font-size:1.3rem; }
+    .salary-decision-head p { margin:0; color:var(--muted); }
+    .salary-chip { flex:0 0 auto; padding:6px 10px; border-radius:999px; background:rgba(232,189,88,.12); color:var(--gold-2); font-size:.72rem; font-weight:950; }
+    .salary-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .salary-step { padding:15px; border:1px solid var(--line); border-radius:15px; background:var(--surface-solid); }
+    .salary-step b { display:block; color:var(--gold-2); font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; }
+    .salary-step strong { display:block; margin:5px 0 4px; }
+    .salary-step p { margin:0; color:var(--muted); font-size:.84rem; }
+
+    .incapacity-map { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:18px; }
+    .incapacity-node {
+      position:relative;
+      min-height:190px;
+      padding:16px;
+      border:1px solid rgba(87,211,140,.3);
+      border-radius:17px;
+      background:linear-gradient(160deg,rgba(87,211,140,.08),transparent 55%),var(--surface-solid);
+    }
+    .incapacity-node.no-nexus { border-color:rgba(255,130,126,.35); background:linear-gradient(160deg,rgba(255,130,126,.09),transparent 55%),var(--surface-solid); }
+    .incapacity-node .node-id { display:inline-grid; place-items:center; min-width:34px; height:34px; padding:0 9px; border-radius:10px; background:rgba(87,211,140,.14); color:var(--green); font-weight:1000; }
+    .incapacity-node.no-nexus .node-id { background:rgba(255,130,126,.13); color:var(--red); }
+    .incapacity-node h4 { margin:10px 0 5px; font-size:.94rem; }
+    .incapacity-node p { margin:0; color:var(--muted); font-size:.79rem; }
+    .node-outcome { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); color:var(--green-2); font-weight:950; font-size:.77rem; }
+    .incapacity-node.no-nexus .node-outcome { color:var(--red); }
+
+    .salary-outcomes { display:grid; grid-template-columns:2fr 1fr; gap:14px; margin-top:15px; }
+    .outcome-card { padding:22px; border-radius:20px; border:1px solid var(--line); background:var(--surface-solid); }
+    .outcome-card.integral { border-color:rgba(87,211,140,.4); box-shadow:inset 0 0 0 1px rgba(87,211,140,.07); }
+    .outcome-card.proportional { border-color:rgba(255,130,126,.4); box-shadow:inset 0 0 0 1px rgba(255,130,126,.06); }
+    .outcome-card .outcome-label { font-size:.72rem; font-weight:950; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
+    .outcome-card h3 { margin:5px 0 8px; font-size:clamp(1.4rem,3.2vw,2.3rem); line-height:1; color:var(--gold-2); }
+    .outcome-card ul { margin:10px 0 0; padding-left:19px; color:var(--muted); }
+    .outcome-card li + li { margin-top:5px; }
+
+    .cause-selector { margin-top:18px; padding:20px; border-radius:20px; border:1px dashed rgba(232,189,88,.42); background:rgba(232,189,88,.045); }
+    .cause-selector h3 { margin:0 0 4px; }
+    .cause-selector > p { margin:0; color:var(--muted); }
+    .cause-buttons { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin-top:14px; }
+    .cause-button { min-height:84px; padding:11px; text-align:left; border:1px solid var(--line); border-radius:13px; background:var(--surface-solid); cursor:pointer; color:var(--text); transition:.18s ease; }
+    .cause-button:hover,.cause-button.active { transform:translateY(-2px); border-color:var(--gold); background:var(--surface-2); }
+    .cause-button b { display:block; color:var(--gold-2); font-size:.73rem; text-transform:uppercase; letter-spacing:.08em; }
+    .cause-button span { display:block; margin-top:3px; color:var(--muted); font-size:.76rem; }
+    .cause-answer { margin-top:12px; padding:16px; border-radius:15px; border:1px solid var(--line); background:var(--surface-solid); }
+    .cause-answer strong { display:block; color:var(--gold-2); }
+    .cause-answer p { margin:4px 0 0; color:var(--muted); }
+
+    .micro-comparison { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:15px; }
+    .micro-comparison article { padding:16px; border:1px solid var(--line); border-radius:15px; background:var(--surface-solid); }
+    .micro-comparison h4 { margin:0 0 5px; }
+    .micro-comparison p { margin:0; color:var(--muted); font-size:.86rem; }
+
+    @media(max-width:1100px){
+      .incapacity-map,.cause-buttons{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .salary-steps{grid-template-columns:1fr;}
+    }
+    @media(max-width:780px){
+      .salary-outcomes,.micro-comparison{grid-template-columns:1fr;}
+      .salary-decision-head{display:block;}
+      .salary-chip{display:inline-flex;margin-top:10px;}
+      .prof-comment{grid-template-columns:1fr;}
+      .comment-badge{width:38px;}
+    }
+    @media(max-width:520px){
+      .incapacity-map,.cause-buttons{grid-template-columns:1fr;}
+      .law-text{padding:22px 17px 18px 22px;}
+      .prof-comment{padding:15px 17px 17px 21px;}
+      .law-unit.caput .law-text::after{position:static;display:inline-flex;margin-left:7px;vertical-align:middle;}
+    }
+
+
+
+    /* ===== COMPONENTES ESPECÍFICOS — ARTS. 131 E 132 ===== */
+    .concept-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:18px}
+    .concept-card{padding:19px;border:1px solid var(--line);border-radius:18px;background:var(--surface-solid);position:relative;overflow:hidden}
+    .concept-card::after{content:"";position:absolute;inset:auto -32px -32px auto;width:90px;height:90px;border-radius:50%;background:rgba(232,189,88,.06)}
+    .concept-card .concept-id{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 9px;border-radius:11px;background:rgba(232,189,88,.12);color:var(--gold-2);font-weight:1000}
+    .concept-card h3{margin:10px 0 6px;font-size:1rem}.concept-card p{margin:0;color:var(--muted);font-size:.86rem}
+    .concept-card small{display:block;margin-top:10px;color:var(--blue);font-weight:850}
+    .decision-lane{display:grid;gap:12px;margin-top:18px}
+    .decision-row{display:grid;grid-template-columns:165px 36px 1fr;align-items:stretch;gap:10px}
+    .decision-condition,.decision-result{padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--surface-solid)}
+    .decision-condition{font-weight:900;color:var(--gold-2)}
+    .decision-result strong{display:block;margin-bottom:4px}.decision-result p{margin:0;color:var(--muted);font-size:.86rem}
+    .decision-arrow{display:grid;place-items:center;color:var(--green);font-size:1.25rem;font-weight:1000}
+    .role-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+    .role-step{padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--surface-solid);position:relative}
+    .role-step:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.25rem;font-weight:1000;z-index:2}
+    .role-step b{display:block;color:var(--gold-2);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}.role-step strong{display:block;margin:5px 0}.role-step p{margin:0;color:var(--muted);font-size:.82rem}
+    .statute-vs-context{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+    .context-box{padding:21px;border:1px solid var(--line);border-radius:18px;background:var(--surface-solid)}
+    .context-box.statute{border-color:rgba(232,189,88,.34)}.context-box.update{border-color:rgba(123,198,255,.3)}
+    .context-box small{font-weight:950;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+    .context-box h3{margin:6px 0 8px}.context-box p{margin:0;color:var(--muted)}.context-box p+p{margin-top:8px}
+    .source-links{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.source-links a{padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:var(--blue);font-size:.76rem;font-weight:850}
+    .source-links a:hover{border-color:var(--blue)}
+    .scenario-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+    .scenario-tab{min-height:96px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface-solid);text-align:left;cursor:pointer;color:var(--text);transition:.18s ease}
+    .scenario-tab:hover,.scenario-tab.active{transform:translateY(-2px);border-color:var(--gold);background:var(--surface-2)}
+    .scenario-tab b{display:block;color:var(--gold-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}.scenario-tab span{display:block;margin-top:4px;color:var(--muted);font-size:.78rem}
+    .scenario-output{margin-top:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(87,211,140,.07),rgba(232,189,88,.05)),var(--surface-solid)}
+    .scenario-output strong{display:block;color:var(--gold-2)}.scenario-output p{margin:5px 0 0;color:var(--muted)}
+    .literal-highlight{font-weight:900;color:var(--gold-2)}
+    .details-body{padding:0 17px 17px;color:var(--muted)}.details-body p{margin:0}.micro-note{margin-top:10px;padding:12px 14px;border-left:3px solid var(--blue);background:rgba(123,198,255,.06);color:var(--muted);font-size:.84rem}
+    @media(max-width:1000px){.concept-grid,.scenario-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.role-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.role-step:not(:last-child)::after{display:none}}
+    @media(max-width:760px){.decision-row{grid-template-columns:1fr}.decision-arrow{transform:rotate(90deg)}.statute-vs-context{grid-template-columns:1fr}.concept-grid,.scenario-tabs,.role-flow{grid-template-columns:1fr}}
+
+/* ===== COMPONENTES ESPECÍFICOS — ART. 6º DA LEI Nº 14.751/2023 ===== */
+.fire-stage{position:relative;min-height:510px;display:grid;place-items:center}.fire-stage::before{content:"";position:absolute;width:min(470px,94%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(232,189,88,.22);box-shadow:0 0 0 42px rgba(87,211,140,.035),0 0 0 84px rgba(232,189,88,.022)}
+.fire-svg{width:min(500px,100%);height:auto;position:relative;z-index:2;filter:drop-shadow(0 35px 34px rgba(0,0,0,.35))}.fire-badge{position:absolute;z-index:3;min-width:145px;padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface-solid) 90%,transparent);box-shadow:0 14px 35px rgba(0,0,0,.22);backdrop-filter:blur(14px);font-size:.78rem}.fire-badge strong{display:block;color:var(--gold-2);font-size:.9rem}.fire-badge.b1{top:8%;left:0}.fire-badge.b2{top:30%;right:0}.fire-badge.b3{bottom:19%;left:1%}.fire-badge.b4{right:2%;bottom:5%}
+.macro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.macro-card{position:relative;overflow:hidden;min-height:170px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface-solid)}.macro-card::after{content:"";position:absolute;right:-26px;bottom:-30px;width:100px;height:100px;border-radius:50%;background:rgba(232,189,88,.055)}.macro-card .macro-id{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 9px;border-radius:11px;background:rgba(232,189,88,.12);color:var(--gold-2);font-weight:1000}.macro-card h3{margin:10px 0 6px}.macro-card p{margin:0;color:var(--muted);font-size:.86rem}.macro-card small{display:block;margin-top:10px;color:var(--green-2);font-weight:850}
+.inciso-grid{display:grid;gap:14px}.inciso-card{border:1px solid var(--line);border-radius:20px;background:var(--surface-solid);overflow:hidden;position:relative}.inciso-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--gold),var(--green))}.inciso-card.vetado::before{background:linear-gradient(var(--red),var(--gold))}.inciso-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 20px 14px 24px;border-bottom:1px solid var(--line)}.inciso-ref{display:inline-grid;place-items:center;min-width:46px;height:40px;padding:0 11px;border-radius:12px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#142017;font-weight:1000}.inciso-card.vetado .inciso-ref{background:linear-gradient(135deg,#ffb0ad,var(--red))}.inciso-head h3{margin:0;font-size:1.05rem}.inciso-tag{padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.inciso-law{padding:20px 22px 18px 25px;font-family:var(--serif);font-size:clamp(.98rem,1.35vw,1.09rem);line-height:1.76;background:linear-gradient(135deg,rgba(232,189,88,.07),transparent 55%)}.inciso-law mark{background:rgba(232,189,88,.22);color:inherit;padding:0 .17em;border-radius:.2em}.inciso-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 20px 20px 24px;border-top:1px solid var(--line);background:linear-gradient(90deg,rgba(87,211,140,.055),rgba(123,198,255,.025))}.teaching-box{padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--surface-solid)}.teaching-box strong{display:block;margin-bottom:4px;color:var(--gold-2);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}.teaching-box p{margin:0;color:var(--muted);font-size:.88rem}.teaching-box.example strong{color:var(--green)}
+.keyword-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.keyword-cloud span{padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-solid);color:var(--gold-2);font-weight:850;font-size:.78rem}
+.priv-board{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:18px}.priv-card{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface-solid)}.priv-card.prior{border-color:rgba(123,198,255,.34)}.priv-card.private{border-color:rgba(232,189,88,.38)}.priv-card small{font-size:.7rem;font-weight:950;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}.priv-card h3{margin:7px 0}.priv-card ul{margin:10px 0 0;padding-left:19px;color:var(--muted)}.priv-vs{align-self:center;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface-2);color:var(--gold);font-weight:1000}
+.paragraph-grid{display:grid;gap:14px}.paragraph-card{border:1px solid var(--line);border-radius:20px;background:var(--surface-solid);overflow:hidden}.paragraph-card.vetado{border-color:rgba(255,130,126,.28)}.paragraph-title{display:flex;align-items:center;gap:12px;padding:17px 20px;border-bottom:1px solid var(--line)}.paragraph-ref{display:grid;place-items:center;min-width:45px;height:39px;padding:0 9px;border-radius:11px;background:rgba(232,189,88,.13);color:var(--gold-2);font-weight:1000}.paragraph-card.vetado .paragraph-ref{background:rgba(255,130,126,.12);color:var(--red)}.paragraph-title h3{margin:0}.paragraph-law{padding:20px 22px;font-family:var(--serif);line-height:1.78;background:linear-gradient(135deg,rgba(232,189,88,.07),transparent 55%)}.paragraph-comment{padding:17px 20px;border-top:1px solid var(--line);color:var(--muted)}.paragraph-comment b{color:var(--text)}
+.remission-box{margin-top:14px;padding:18px;border:1px solid rgba(123,198,255,.3);border-radius:17px;background:rgba(123,198,255,.07)}.remission-box small{color:var(--blue);font-weight:950;text-transform:uppercase;letter-spacing:.12em}.remission-box blockquote{margin:9px 0 0;padding-left:14px;border-left:3px solid var(--blue);font-family:var(--serif);color:var(--text)}
+.memory-map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}.memory-node{min-height:130px;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--surface-solid);text-align:center}.memory-node b{display:grid;place-items:center;width:37px;height:37px;margin:0 auto 9px;border-radius:11px;background:rgba(232,189,88,.12);color:var(--gold-2)}.memory-node strong{display:block;font-size:.86rem}.memory-node span{display:block;margin-top:5px;color:var(--muted);font-size:.73rem}
+.trap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.trap-card{padding:17px;border:1px solid rgba(255,130,126,.26);border-radius:16px;background:linear-gradient(145deg,rgba(255,130,126,.06),transparent),var(--surface-solid)}.trap-card strong{display:block;color:var(--red)}.trap-card p{margin:6px 0 0;color:var(--muted);font-size:.87rem}.trap-card .correct{display:block;margin-top:9px;color:var(--green-2);font-weight:850}
+.case-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.case-tab{min-height:96px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface-solid);text-align:left;cursor:pointer;color:var(--text);transition:.18s ease}.case-tab:hover,.case-tab.active{transform:translateY(-2px);border-color:var(--gold);background:var(--surface-2)}.case-tab b{display:block;color:var(--gold-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}.case-tab span{display:block;margin-top:4px;color:var(--muted);font-size:.78rem}.case-output{margin-top:12px;padding:19px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(87,211,140,.07),rgba(232,189,88,.05)),var(--surface-solid)}.case-output strong{display:block;color:var(--gold-2)}.case-output p{margin:6px 0 0;color:var(--muted)}
+.copy-law{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:7px 10px;cursor:pointer;color:var(--muted);font-size:.75rem;font-weight:850}.copy-law:hover{color:var(--text);border-color:var(--gold)}
+@media(max-width:1100px){.memory-map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.macro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.inciso-body{grid-template-columns:1fr}.case-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.fire-stage{min-height:470px}}
+@media(max-width:700px){.macro-grid,.trap-grid,.case-tabs{grid-template-columns:1fr}.priv-board{grid-template-columns:1fr}.priv-vs{margin:auto}.memory-map{grid-template-columns:repeat(2,minmax(0,1fr))}.fire-badge{min-width:124px;font-size:.7rem}}
+@media(max-width:500px){.memory-map{grid-template-columns:1fr}.fire-stage{min-height:390px}.inciso-head{align-items:flex-start}.inciso-tag{display:none}}
+
+
+body.compact-comments .inciso-body,body.compact-comments .paragraph-comment{display:none}
+body.compact-comments .inciso-card,body.compact-comments .paragraph-card{box-shadow:none}
+
+/* ===== COMPONENTES ESPECÍFICOS — ARTS. 11 A 13 ===== */
+.hierarchy-grid{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:14px;margin-top:20px}
+.hierarchy-column{padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--surface-solid)}
+.hierarchy-column.officers{border-color:rgba(232,189,88,.34)}.hierarchy-column.specials{border-color:rgba(123,198,255,.32)}.hierarchy-column.enlisted{border-color:rgba(87,211,140,.32)}
+.hierarchy-label{display:inline-flex;padding:5px 9px;border-radius:999px;background:var(--surface-2);color:var(--gold-2);font-size:.7rem;font-weight:950;letter-spacing:.11em;text-transform:uppercase}
+.hierarchy-column h3{margin:10px 0 12px}.rank-group{display:grid;gap:7px;padding:12px 0;border-top:1px solid var(--line)}.rank-group:first-of-type{border-top:0}.rank-group b{color:var(--gold-2);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}.rank-group span{padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:.86rem}
+.requirements-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}.requirement-card{padding:17px;border:1px solid var(--line);border-radius:17px;background:var(--surface-solid)}.requirement-card>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#142017;font-weight:1000}.requirement-card h3{margin:10px 0 5px;font-size:.96rem}.requirement-card p{margin:0;color:var(--muted);font-size:.82rem}
+@media(max-width:1000px){.hierarchy-grid{grid-template-columns:1fr}.requirements-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.requirements-grid{grid-template-columns:1fr}}
+
+/* Organização vertical específica do Art. 13 */
+.article13-vertical{display:grid;gap:16px;margin-top:18px}
+.article13-vertical .inciso-card{width:100%}
+.article13-vertical .inciso-body{grid-template-columns:1fr}
+.article13-vertical .teaching-box{min-height:auto}
+.article13-caput{margin-bottom:18px}
+.article13-paragraph{margin-top:18px}
+@media(max-width:600px){
+  .article13-vertical{gap:13px}
+  .article13-vertical .inciso-head{padding:16px 16px 13px 20px}
+  .article13-vertical .inciso-law{padding:17px 16px 16px 21px}
+  .article13-vertical .inciso-body{padding:14px 15px 17px 20px}
+}
+
+
+/* ===== COMPONENTES ESPECÍFICOS — ARTS. 14 A 16 ===== */
+.vertical-stack{display:grid;gap:14px;margin-top:18px}
+.vertical-unit{border:1px solid var(--line);border-radius:19px;background:var(--surface-solid);overflow:hidden;position:relative}
+.vertical-unit::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--gold),var(--green))}
+.vertical-unit-head{display:flex;align-items:flex-start;gap:13px;padding:18px 20px 13px 24px}
+.vertical-unit-id{min-width:46px;height:38px;padding:0 10px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#142017;font-weight:1000}
+.vertical-unit h3{margin:0 0 4px;font-size:1.02rem}.vertical-unit-head p{margin:0;color:var(--muted);font-size:.86rem}
+.vertical-law{padding:0 20px 17px 24px;font-family:var(--serif);line-height:1.72;color:var(--text)}
+.vertical-comment{padding:15px 20px 17px 24px;border-top:1px solid var(--line);background:linear-gradient(90deg,rgba(87,211,140,.07),rgba(123,198,255,.035));color:var(--muted);font-size:.9rem}
+.vertical-comment strong{color:var(--green-2)}
+.veto-unit{border-color:rgba(255,130,126,.34)}.veto-unit::before{background:var(--red)}.veto-unit .vertical-unit-id{background:rgba(255,130,126,.13);color:var(--red)}
+.promulgated-unit{border-color:rgba(123,198,255,.34)}.promulgated-unit::before{background:linear-gradient(var(--blue),var(--green))}.promulgated-unit .vertical-unit-id{background:rgba(123,198,255,.15);color:var(--blue)}
+.quadro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+.quadro-card{padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--surface-solid)}
+.quadro-card b{display:inline-flex;padding:5px 9px;border-radius:999px;background:rgba(232,189,88,.12);color:var(--gold-2);font-size:.75rem;letter-spacing:.08em}
+.quadro-card h3{margin:10px 0 6px}.quadro-card p{margin:0;color:var(--muted);font-size:.85rem}
+.course-path{display:grid;gap:11px;margin-top:18px}
+.course-row{display:grid;grid-template-columns:75px 1fr 42px 1fr;gap:10px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface-solid)}
+.course-code{display:grid;place-items:center;height:42px;border-radius:12px;background:rgba(232,189,88,.13);color:var(--gold-2);font-weight:1000}.course-arrow{text-align:center;color:var(--green);font-size:1.25rem;font-weight:1000}.course-row p{margin:0;color:var(--muted);font-size:.84rem}.course-row strong{display:block;color:var(--text);margin-bottom:2px}
+.mission-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px;border:1px solid rgba(232,189,88,.34);border-radius:20px;background:linear-gradient(135deg,rgba(232,189,88,.12),rgba(87,211,140,.07));margin-bottom:17px}
+.mission-header h3{margin:0 0 5px;font-size:1.25rem}.mission-header p{margin:0;color:var(--muted)}
+.mission-target{min-width:150px;text-align:center;padding:15px;border-radius:16px;background:var(--surface-solid);border:1px solid var(--line)}
+.mission-target strong{display:block;font-size:2rem;line-height:1;color:var(--gold-2)}.mission-target span{display:block;margin-top:6px;color:var(--muted);font-size:.78rem}
+.mission-progress{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:12px}.mission-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .3s ease}
+.mission-result{display:none;margin-top:18px;padding:26px;border-radius:22px;text-align:center;border:1px solid var(--line);background:var(--surface-solid);animation:revealMission .45s ease}
+.mission-result.show{display:block}.mission-result.success{border-color:rgba(87,211,140,.5);background:linear-gradient(145deg,rgba(87,211,140,.13),rgba(232,189,88,.07)),var(--surface-solid)}
+.mission-result.fail{border-color:rgba(255,130,126,.5);background:linear-gradient(145deg,rgba(255,130,126,.12),rgba(232,189,88,.05)),var(--surface-solid)}
+.mission-emblem{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;margin:0 auto 14px;font-size:2rem;font-weight:1000;background:var(--surface-2);border:1px solid var(--line)}
+.mission-result.success .mission-emblem{color:var(--green);box-shadow:0 0 0 8px rgba(87,211,140,.06)}.mission-result.fail .mission-emblem{color:var(--red);box-shadow:0 0 0 8px rgba(255,130,126,.06)}
+.mission-result h3{margin:0;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.035em}.mission-result p{margin:9px auto 0;max-width:690px;color:var(--muted)}
+.mission-score-big{font-size:clamp(2.5rem,7vw,4.8rem);font-weight:1000;line-height:1;color:var(--gold-2);margin:15px 0 5px}
+.mission-details{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:15px}.mission-details span{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:.78rem;color:var(--muted)}
+@keyframes revealMission{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.confetti-piece{position:fixed;top:-20px;width:8px;height:14px;border-radius:2px;z-index:150;pointer-events:none;animation:missionFall var(--dur) linear forwards;background:var(--gold)}
+@keyframes missionFall{to{transform:translate3d(var(--drift),110vh,0) rotate(760deg);opacity:.85}}
+@media(max-width:1000px){.quadro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.quadro-grid{grid-template-columns:1fr}.course-row{grid-template-columns:60px 1fr}.course-arrow{display:none}.mission-header{grid-template-columns:1fr}.mission-target{min-width:0}.vertical-unit-head{display:grid}.vertical-unit-id{width:max-content}}
+</style></head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="topbar"><div class="topbar-inner">
+<button aria-expanded="false" aria-label="Abrir navegação" class="icon-btn mobile-menu" id="menuBtn" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<a class="brand" href="#inicio"><span aria-hidden="true" class="brand-mark"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.3 8.6-7 10-3.7-1.4-7-5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-5"></path></svg></span><span class="brand-copy"><strong>Lei Orgânica PMMA</strong><small>Arts. 14 a 16 • Progressão, quadros e ensino militar</small></span></a>
+<div aria-label="Progresso de leitura" class="top-progress"><div class="top-progress-row"><span>Progresso</span><strong id="progressText">0%</strong></div><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div></div>
+<div class="toolbar"><button aria-label="Alternar tema" class="icon-btn" id="themeBtn" title="Alternar tema (D)" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"></path></svg></button><button aria-label="Abrir explicações" class="icon-btn" id="expandBtn" title="Abrir explicações" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"></path></svg></button><button aria-label="Imprimir material" class="icon-btn" id="printBtn" title="Imprimir (P)" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v7H6z"></path></svg></button></div>
+</div></header>
+<div class="shell"><aside aria-label="Navegação do material" class="sidebar" id="sidebar">
+<span class="sidebar-label">Navegação</span><h2>Arts. 14 a 16</h2>
+<div class="search-wrap"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Pesquisar no material" class="search-input" id="searchInput" placeholder="Pesquisar..." type="search"/></div>
+<ul class="nav-list">
+<li><a class="nav-link active" href="#inicio">Início</a></li>
+<li><a class="nav-link" href="#base-legal">Base legal</a></li>
+<li><a class="nav-link" href="#visao-macro">Visão macro</a></li>
+<li><a class="nav-link" href="#artigo-14">Art. 14 • Progressão</a></li>
+<li><a class="nav-link" href="#artigo-15">Art. 15 • Quadros</a></li>
+<li><a class="nav-link" href="#artigo-16">Art. 16 • Ensino</a></li>
+<li><a class="nav-link" href="#pegadinhas">Pegadinhas</a></li>
+<li><a class="nav-link" href="#casos">Casos concretos</a></li>
+<li><a class="nav-link" href="#revisao">Revisão</a></li>
+<li><a class="nav-link" href="#questoes">Missão gamificada</a></li>
+<li><a class="nav-link" href="#flashcards">Flashcards</a></li>
+</ul>
+<div class="focus-card"><div class="focus-top"><div><span class="focus-kicker">Sessão de foco</span><h2>Cronômetro de estudo</h2></div><div class="timer-ring" id="timerRing">FOCO</div></div><div class="timer-display" id="timerDisplay">25:00</div><div class="timer-controls"><button class="primary" id="timerStart" type="button">Iniciar</button><button id="timerPause" type="button">Pausar</button><button id="timerReset" type="button">Reiniciar</button></div><div class="timer-presets"><button data-minutes="15" type="button">15 min</button><button class="active" data-minutes="25" type="button">25 min</button><button data-minutes="40" type="button">40 min</button></div><div class="timer-status" id="timerStatus">Leia a lei seca antes de iniciar a missão.</div></div>
+<div class="sidebar-footer"><span class="kbd">/</span> pesquisar • <span class="kbd">D</span> tema • <span class="kbd">P</span> imprimir</div>
+</aside>
+<main id="conteudo">
+<section class="section" data-searchable="" id="inicio"><div class="panel hero"><div class="panel-body"><div class="hero-grid"><div><span class="eyebrow">Lei nº 14.751/2023 • Capítulo III</span><h1>Progressão, <span>quadros</span> e ensino militar</h1><p class="hero-lead">Material imersivo dos arts. 14, 15 e 16, com lei seca integral, explicações ligadas à PMMA e uma missão final gamificada com meta mínima de 70%.</p><div class="hero-actions"><a class="btn btn-primary" href="#artigo-14">Começar pela lei seca</a><a class="btn btn-secondary" href="#questoes">Iniciar a missão</a></div><div class="hero-meta"><span class="pill"><b>3</b> artigos</span><span class="pill"><b>20</b> itens</span><span class="pill"><b>70%</b> aprovação</span><span class="pill"><b>14/20</b> meta mínima</span></div><div class="credit-line">Professor <strong>Thiago Oliveira</strong> • preparação objetiva para o concurso da PMMA</div></div></div></div></div></section>
+<section class="section" data-searchable="" id="base-legal"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">01 • Base legal</span><h2>O que este bloco disciplina?</h2><p>Os três artigos tratam da movimentação do militar dentro da carreira, dos quadros que compõem as instituições e da estrutura nacional do ensino militar.</p></div><div class="grid-3"><article class="card"><div class="card-icon">14</div><h3>Progressão</h3><p>Define fundamentos, critérios e modalidades de promoção.</p><div class="micro">Antiguidade, merecimento e promoções especiais</div></article><article class="card"><div class="card-icon">15</div><h3>Quadros</h3><p>Organiza oficiais, praças, reserva, reformados e estruturas temporárias.</p><div class="micro">QOEM, QOE, QOS, QORR, QP e QPRR</div></article><article class="card"><div class="card-icon">16</div><h3>Ensino militar</h3><p>Define cursos, locais de realização e requisitos para promoção.</p><div class="micro">Formação, aperfeiçoamento e habilitação</div></article></div><div class="source-note"><strong>Fonte normativa:</strong> Lei nº 14.751, de 12 de dezembro de 2023, texto oficial vigente, inclusive a parte promulgada do § 2º do art. 15.</div></div></div></section>
+<section class="section" data-searchable="" id="visao-macro"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">02 • Visão macro</span><h2>A trajetória dentro da carreira</h2><p>A lógica é simples: a promoção movimenta o militar; os quadros delimitam suas funções; os cursos preparam e habilitam para o exercício e a ascensão.</p></div><div class="route-grid"><article class="route-step"><b>Passo 1</b><strong>Valor moral e profissional</strong><p>A progressão deve considerar os fundamentos da carreira militar.</p></article><article class="route-step"><b>Passo 2</b><strong>Quadro institucional</strong><p>Cada quadro possui finalidade e composição próprias.</p></article><article class="route-step"><b>Passo 3</b><strong>Curso adequado</strong><p>Formação e aperfeiçoamento habilitam para funções e promoções.</p></article><article class="route-step"><b>Resultado</b><strong>Fluxo equilibrado</strong><p>A lei busca uma carreira regular, gradual e sucessiva.</p></article></div><div class="formula">PROMOÇÃO MOVIMENTA → QUADRO DEFINE → ENSINO HABILITA</div></div></div></section>
+<section class="section" data-searchable="" id="artigo-14"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">03 • Artigo 14</span><h2>Progressão na hierarquia militar</h2><p>A ascensão não é um salto livre: ela deve ser seletiva, gradual, sucessiva e vinculada a critérios legais.</p></div>
+<div class="annotated-law"><article class="law-unit caput"><div class="law-text"><span class="law-ref">Art. 14</span> A progressão do militar na hierarquia militar, pelos fundamentos das Forças Armadas, <mark>independentemente da sua lotação no quadro de organização</mark>, será fundamentada no <mark>valor moral e profissional</mark>, de forma <mark>seletiva, gradual e sucessiva</mark>, e será feita mediante promoções, pelos critérios de <mark>antiguidade e merecimento</mark>, este com parâmetros objetivos, em conformidade com a legislação e a regulamentação de promoções de oficiais e de praças do ente federado, de modo a garantir fluxo regular e equilibrado de carreira para os militares.</div><div class="prof-comment"><div class="comment-badge">14</div><div class="comment-copy"><strong>Leitura dirigida</strong><p>A lotação no interior ou na capital não altera, por si só, o direito de participar da progressão. O merecimento deve possuir <b>parâmetros objetivos</b>, e não depender de escolha puramente pessoal.</p></div></div></article>
+<article class="law-unit special"><div class="law-text"><span class="law-ref">P.Ú.</span> Além do disposto no caput deste artigo, serão admitidas as promoções por <mark>bravura</mark> e <mark>post mortem</mark> e a promoção por completar o militar os requisitos para transferência a pedido ou compulsória para a inatividade, sem prejuízo da promoção em <mark>ressarcimento de preterição</mark>.</div><div class="prof-comment"><div class="comment-badge">+</div><div class="comment-copy"><strong>Promoções especiais</strong><p>A lei amplia as hipóteses para além da antiguidade e do merecimento. Ressarcimento de preterição corrige a situação de quem deixou de ser promovido quando deveria.</p></div></div></article></div>
+<div class="grid-3" style="margin-top:17px"><article class="card"><div class="card-icon">A</div><h3>Antiguidade</h3><p>Considera a posição na ordem de precedência, conforme a legislação do ente federado.</p></article><article class="card"><div class="card-icon">M</div><h3>Merecimento</h3><p>Exige parâmetros objetivos e compatibilidade com a regulamentação de promoções.</p></article><article class="card"><div class="card-icon">E</div><h3>Especiais</h3><p>Bravura, post mortem, passagem à inatividade e ressarcimento de preterição.</p></article></div>
+<div class="callout success" style="margin-top:17px"><div class="callout-icon">✓</div><div><h3>Exemplo PMMA</h3><p>Um policial lotado no interior, se habilitado segundo a legislação de promoções, não pode ser excluído apenas por sua lotação. A lei afirma que a progressão independe da lotação no quadro de organização.</p></div></div>
+</div></div></section>
+<section class="section" data-searchable="" id="artigo-15"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">04 • Artigo 15</span><h2>Quadros das instituições militares</h2><p>Cada inciso será apresentado separadamente, preservando a letra da lei e a função de cada quadro.</p></div>
+<div class="annotated-law"><article class="law-unit caput"><div class="law-text"><span class="law-ref">Art. 15</span> As polícias militares e os corpos de bombeiros militares dos Estados, do Distrito Federal e dos Territórios, regulamentados pelo ente federado, constituir-se-ão, <mark>entre outros</mark>, dos seguintes quadros:</div></article></div>
+<div class="vertical-stack">
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">I</span><div><h3>Quadro de Oficiais de Estado-Maior — QOEM</h3><p>Comando, chefia, direção e administração superior.</p></div></div><div class="vertical-law">Quadro destinado ao exercício, entre outras, das funções de comando, chefia, direção e administração superior dos diversos órgãos da instituição e integrado por oficiais aprovados em concurso público, exigido <strong>bacharelado em direito</strong>, observado o inciso IX do art. 13, facultada, para os oficiais dos corpos de bombeiros militares, outra graduação prevista na legislação do ente federado, e possuidores do respectivo curso de formação de oficiais, realizado em estabelecimento de ensino próprio ou de polícia militar ou de corpo de bombeiros militar de outra unidade federada ou de Territórios.</div><div class="vertical-comment"><strong>PMMA:</strong> para o QOEM da Polícia Militar, a regra nacional exige bacharelado em Direito e o respectivo CFO.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">II</span><div><h3>Quadro de Oficiais Especialistas — QOE</h3><p>Atividades complementares e ingresso oriundo do quadro de praças.</p></div></div><div class="vertical-law">Destinado ao exercício de atividades complementares às previstas para o QOEM e integrado por oficiais oriundos do quadro de praças, nos termos da legislação do ente federado, possuidores do respectivo curso de habilitação, realizado em estabelecimento de ensino próprio ou de polícia militar ou de corpo de bombeiros militar de outra unidade federada ou de Territórios, admitida a promoção até o posto de <strong>tenente-coronel</strong>.</div><div class="vertical-comment"><strong>Atenção:</strong> o limite expresso é tenente-coronel, e não coronel.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">III</span><div><h3>Quadro de Oficiais de Saúde — QOS</h3><p>Atuação exclusiva na área de saúde.</p></div></div><div class="vertical-law">Destinado ao desempenho de atividades de saúde e de direção e administração de órgãos de saúde das polícias militares e dos corpos de bombeiros militares e integrado por oficiais possuidores de cursos de graduação superior na área de saúde de interesse da instituição, com emprego <strong>obrigatório e exclusivo</strong> na área de saúde das corporações.</div><div class="vertical-comment"><strong>Pegadinha:</strong> o oficial do QOS não pode ser empregado livremente em qualquer área da corporação.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">IV</span><div><h3>Quadro de Oficiais da Reserva e Reformados — QORR</h3><p>Oficiais em situação de inatividade.</p></div></div><div class="vertical-law">Destinado aos oficiais das polícias militares e dos corpos de bombeiros militares da <strong>reserva remunerada</strong> e aos <strong>reformados</strong>.</div><div class="vertical-comment"><strong>Memorize:</strong> QORR é quadro de oficiais; QPRR, no inciso VI, é quadro de praças.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">V</span><div><h3>Quadro de Praças — QP</h3><p>Atividades dos diversos órgãos da instituição.</p></div></div><div class="vertical-law">Integrado por praças aprovadas em concurso público de nível de escolaridade superior ou possuidoras do respectivo curso de formação, desde que oficialmente reconhecido como de nível de educação superior, oferecido pelo sistema de ensino da respectiva instituição ou de outra unidade federada ou de Territórios, observado o inciso IX do art. 13, com progressão até a graduação de <strong>subtenente</strong>.</div><div class="vertical-comment"><strong>Ponto-chave:</strong> a progressão do QP vai até subtenente, que é graduação de praça.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">VI</span><div><h3>Quadro de Praças da Reserva e Reformados — QPRR</h3><p>Praças da reserva remunerada e reformadas.</p></div></div><div class="vertical-law">Destinado às praças das polícias militares e dos corpos de bombeiros militares da <strong>reserva remunerada</strong> e aos <strong>reformados</strong>.</div><div class="vertical-comment"><strong>Diferença:</strong> QORR corresponde aos oficiais; QPRR corresponde às praças.</div></article>
+<article class="vertical-unit veto-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 1º</span><div><h3>Dispositivo vetado</h3><p>Não possui conteúdo normativo vigente.</p></div></div><div class="vertical-law"><strong>§ 1º (VETADO).</strong></div></article>
+<article class="vertical-unit veto-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 2º</span><div><h3>Veto original</h3><p>O texto inicialmente sofreu veto.</p></div></div><div class="vertical-law"><strong>§ 2º (VETADO).</strong></div></article>
+<article class="vertical-unit promulgated-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 2º</span><div><h3>Parte promulgada — regra vigente</h3><p>Ausência de limite de idade para integrantes da instituição militar.</p></div></div><div class="vertical-law">Os integrantes da instituição militar <strong>não terão limite de idade</strong> para o concurso público de ingresso no QOEM de que trata o inciso I do caput deste artigo.</div><div class="vertical-comment"><strong>Exemplo PMMA:</strong> a dispensa alcança o integrante da instituição militar. O dispositivo não declara dispensa geral para todo candidato civil externo.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 3º</span><div><h3>Tempo e cursos como títulos</h3><p>Classificação em concurso e processo seletivo interno.</p></div></div><div class="vertical-law">O tempo de atividade militar e os cursos de formação, aperfeiçoamento e especialização realizados na instituição militar do concurso serão contados como título para fins de classificação no concurso público e no processo seletivo interno, nos termos da pontuação prevista no edital.</div><div class="vertical-comment"><strong>Atenção:</strong> a lei determina a contagem, mas a pontuação concreta será a prevista no edital.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 4º</span><div><h3>Quadros temporários</h3><p>Instituição facultativa e por tempo determinado.</p></div></div><div class="vertical-law">A critério das corporações, poderão ser instituídos Quadro de Oficial Temporário (QOT) e Quadro de Praça Temporário (QPT), por tempo determinado, nos termos da legislação do ente federado.</div><div class="vertical-comment"><strong>Palavra decisiva:</strong> “poderão”. A criação não é obrigatória.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 5º</span><div><h3>Especialidades</h3><p>Possibilidade de organização interna dos quadros.</p></div></div><div class="vertical-law">A critério das corporações, poderão ser estabelecidas especialidades dentro dos quadros.</div><div class="vertical-comment"><strong>Exemplo:</strong> a corporação poderá estabelecer especialidades conforme suas necessidades e a legislação aplicável.</div></article>
+<article class="vertical-unit veto-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 6º</span><div><h3>Dispositivo vetado</h3><p>Não possui conteúdo normativo vigente.</p></div></div><div class="vertical-law"><strong>§ 6º (VETADO).</strong></div></article>
+</div>
+</div></div></section>
+<section class="section" data-searchable="" id="artigo-16"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">05 • Artigo 16</span><h2>Sistema de ensino militar</h2><p>A lei diferencia cursos obrigatoriamente realizados em instituição militar daqueles que podem ocorrer em instituições públicas conveniadas.</p></div>
+<div class="annotated-law"><article class="law-unit caput"><div class="law-text"><span class="law-ref">Art. 16</span> As polícias militares e os corpos de bombeiros militares dos Estados, do Distrito Federal e dos Territórios <mark>manterão o seu sistema de ensino militar</mark>, podendo incluir os colégios militares de ensino fundamental e médio, e ter cursos de graduação ou pós-graduação lato sensu ou stricto sensu e, se atendidos os requisitos do Ministério da Educação, terão integração e plena equivalência com os demais cursos regulares de universidades públicas.</div><div class="prof-comment"><div class="comment-badge">MEC</div><div class="comment-copy"><strong>Condição para equivalência</strong><p>A equivalência universitária não é automática. Depende do atendimento aos requisitos do Ministério da Educação.</p></div></div></article></div>
+<div class="vertical-stack">
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 1º</span><div><h3>Local de realização dos cursos</h3><p>Formação, adaptação, habilitação, aperfeiçoamento e especialização.</p></div></div><div class="vertical-law"><strong>I</strong> — os cursos de formação, adaptação e habilitação serão realizados em instituição de ensino militar;<br/><br/><strong>II</strong> — os cursos de aperfeiçoamento ou especialização poderão ser realizados em unidade de ensino militar ou em instituições públicas conveniadas, no País ou no exterior.</div><div class="vertical-comment"><strong>Diferença literal:</strong> formação, adaptação e habilitação “serão” em instituição militar; aperfeiçoamento e especialização “poderão” ocorrer também em instituição pública conveniada.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 2º</span><div><h3>Cursos como habilitação e requisito de promoção</h3><p>Trilhas específicas para oficiais e praças.</p></div></div><div class="vertical-law">Os cursos existentes nas instituições militares, além de habilitarem aqueles aprovados em concurso público ou interno para o desempenho das atribuições do cargo, também serão requisitos para promoção, nos termos das alíneas seguintes.</div></article>
+</div>
+<div class="course-path">
+<article class="course-row"><div class="course-code">CFO</div><div><strong>Curso de Formação de Oficiais</strong><p>Aprovados no concurso para o QOEM entram como cadetes.</p></div><div class="course-arrow">→</div><div><strong>Aspirante a oficial</strong><p>O curso habilita à promoção a aspirante.</p></div></article>
+<article class="course-row"><div class="course-code">CAO</div><div><strong>Curso de Aperfeiçoamento de Oficiais</strong><p>Destinado aos capitães.</p></div><div class="course-arrow">→</div><div><strong>Major</strong><p>Habilita à promoção ao posto de major.</p></div></article>
+<article class="course-row"><div class="course-code">CCEM</div><div><strong>Comando e Estado-Maior</strong><p>Majores e tenentes-coronéis do QOEM e QOS.</p></div><div class="course-arrow">→</div><div><strong>Coronel</strong><p>Habilita à promoção ao último posto.</p></div></article>
+<article class="course-row"><div class="course-code">CHOS / CHOE</div><div><strong>Habilitação de Saúde e Especialistas</strong><p>Ingresso na condição de aluno-oficial.</p></div><div class="course-arrow">→</div><div><strong>Segundo-tenente</strong><p>Habilitam à promoção ao primeiro posto.</p></div></article>
+<article class="course-row"><div class="course-code">CFP</div><div><strong>Curso de Formação de Praças</strong><p>Aprovado ingressa como aluno-soldado.</p></div><div class="course-arrow">→</div><div><strong>Soldado</strong><p>Habilita à promoção à graduação de soldado.</p></div></article>
+<article class="course-row"><div class="course-code">CFS</div><div><strong>Curso de Formação de Sargentos</strong><p>Ingresso como aluno-sargento.</p></div><div class="course-arrow">→</div><div><strong>Terceiro-sargento</strong><p>Habilita à promoção à graduação.</p></div></article>
+<article class="course-row"><div class="course-code">CAP</div><div><strong>Curso de Aperfeiçoamento de Praças</strong><p>Destinado aos segundos-sargentos.</p></div><div class="course-arrow">→</div><div><strong>Primeiro-sargento</strong><p>Habilita à promoção à graduação.</p></div></article>
+</div>
+<div class="vertical-stack">
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 3º</span><div><h3>Carga horária mínima</h3><p>Regra para cursos de formação, adaptação e habilitação.</p></div></div><div class="vertical-law">Os cursos de formação, adaptação e habilitação terão carga horária mínima.</div><div class="vertical-comment"><strong>A lei não fixa o número de horas:</strong> apenas determina que haverá carga horária mínima.</div></article>
+<article class="vertical-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 4º</span><div><h3>Instituições militares habilitadas</h3><p>Âmbito federal, estadual e distrital.</p></div></div><div class="vertical-law">Os cursos previstos neste artigo poderão ser realizados nas instituições militares federais, estaduais e do Distrito Federal.</div></article>
+<article class="vertical-unit veto-unit"><div class="vertical-unit-head"><span class="vertical-unit-id">§ 5º</span><div><h3>Dispositivo vetado</h3><p>Não possui conteúdo normativo vigente.</p></div></div><div class="vertical-law"><strong>§ 5º (VETADO).</strong></div></article>
+</div>
+</div></div></section>
+<section class="section" data-searchable="" id="pegadinhas"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">06 • Pegadinhas</span><h2>Trocas que derrubam o item</h2><p>A CEBRASPE costuma alterar um destinatário, um limite ou um verbo da lei.</p></div>
+<details open=""><summary>Merecimento pode ser inteiramente subjetivo?</summary><div class="details-content">Não. O art. 14 exige parâmetros objetivos.</div></details>
+<details><summary>O QOE alcança o posto de coronel?</summary><div class="details-content">Não. A promoção é admitida até tenente-coronel.</div></details>
+<details><summary>Todo candidato ao QOEM está livre de limite de idade?</summary><div class="details-content">Não. O § 2º vigente refere-se aos integrantes da instituição militar.</div></details>
+<details><summary>Todo curso pode ser feito em instituição pública conveniada?</summary><div class="details-content">Não. Formação, adaptação e habilitação serão realizados em instituição de ensino militar.</div></details>
+<details><summary>O CAP leva o terceiro-sargento a segundo-sargento?</summary><div class="details-content">Não. O CAP destina-se ao segundo-sargento e habilita à promoção a primeiro-sargento.</div></details>
+</div></div></section>
+<section class="section" data-searchable="" id="casos"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">07 • Casos concretos</span><h2>Decida conforme a literalidade</h2><p>Selecione um caso e confira o fundamento legal.</p></div><div class="scenario-tabs">
+<button class="scenario-tab active" data-case="interior" type="button"><b>Caso 1</b><span>Militar lotado no interior e promoção</span></button>
+<button class="scenario-tab" data-case="qoe" type="button"><b>Caso 2</b><span>Oficial especialista buscando coronel</span></button>
+<button class="scenario-tab" data-case="idade" type="button"><b>Caso 3</b><span>Praça da PMMA no concurso do QOEM</span></button>
+<button class="scenario-tab" data-case="curso" type="button"><b>Caso 4</b><span>Curso de formação em universidade civil</span></button>
+</div><div class="scenario-output" id="caseOutput"><strong>Art. 14 — lotação não impede progressão</strong><p>Se o militar preencher os requisitos da legislação de promoções, sua lotação no interior não pode ser usada, isoladamente, para excluí-lo do processo.</p></div></div></div></section>
+<section class="section" data-searchable="" id="revisao"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">08 • Revisão de missão</span><h2>Leitura final antes das questões</h2><p>Fixe os pontos de maior incidência.</p></div><table class="cheat-table"><thead><tr><th>Dispositivo</th><th>Palavra-chave</th><th>Regra essencial</th></tr></thead><tbody>
+<tr><td>Art. 14</td><td>Objetividade</td><td>Merecimento com parâmetros objetivos; progressão seletiva, gradual e sucessiva.</td></tr>
+<tr><td>Art. 15, I</td><td>QOEM</td><td>Comando superior e bacharelado em Direito para a Polícia Militar.</td></tr>
+<tr><td>Art. 15, II</td><td>QOE</td><td>Origem no quadro de praças e promoção até tenente-coronel.</td></tr>
+<tr><td>Art. 15, III</td><td>QOS</td><td>Emprego obrigatório e exclusivo na área de saúde.</td></tr>
+<tr><td>Art. 15, § 2º</td><td>Idade</td><td>Integrantes da instituição militar sem limite etário para concurso do QOEM.</td></tr>
+<tr><td>Art. 16</td><td>Ensino</td><td>Cursos habilitam para funções e também são requisitos de promoção.</td></tr>
+<tr><td>Art. 16, § 1º</td><td>Local</td><td>Formação em instituição militar; aperfeiçoamento pode ocorrer em instituição pública conveniada.</td></tr>
+</tbody></table></div></div></section>
+<section class="section" data-searchable="" id="questoes"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">09 • Operação aprovação</span><h2>Missão gamificada CEBRASPE</h2><p>Responda aos 20 itens. A missão será cumprida com 70% ou mais de acertos.</p></div>
+<div class="mission-header"><div><h3>Meta operacional: 14 acertos</h3><p>Você precisa alcançar pelo menos 70%. A barra acompanha o percentual de questões respondidas.</p><div class="mission-progress"><div class="mission-progress-fill" id="missionProgressFill"></div></div></div><div class="mission-target"><strong>70%</strong><span>mínimo para aprovação</span></div></div>
+<div class="quiz-toolbar"><div class="score">Acertos: <strong id="scoreCorrect">0</strong> • Respondidas: <strong id="scoreAnswered">0</strong>/20</div><button class="btn btn-secondary" id="resetQuiz" type="button">Reiniciar missão</button></div>
+<div class="quiz-list">
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">01</span><p>A progressão do militar na hierarquia será fundamentada no valor moral e profissional, de forma seletiva, gradual e sucessiva, independentemente de sua lotação no quadro de organização.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 14. A assertiva reúne elementos expressamente previstos no caput.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">02</span><p>A promoção por merecimento poderá utilizar parâmetros exclusivamente subjetivos, desde que a autoridade competente apresente motivação.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 14. O merecimento deve possuir parâmetros objetivos.</div></article>
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">03</span><p>As promoções ordinárias são realizadas pelos critérios de antiguidade e merecimento, em conformidade com a legislação e a regulamentação do ente federado.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 14. Os dois critérios constam do caput.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">04</span><p>Além da antiguidade e do merecimento, a lei admite somente as promoções por bravura e post mortem, excluídas outras modalidades.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Parágrafo único do art. 14. Também são previstas promoção ligada à inatividade e ressarcimento de preterição.</div></article>
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">05</span><p>A promoção por completar os requisitos para transferência à inatividade não prejudica a promoção em ressarcimento de preterição.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Parágrafo único do art. 14. A expressão “sem prejuízo” preserva o ressarcimento de preterição.</div></article>
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">06</span><p>O QOEM destina-se, entre outras funções, ao comando, à chefia, à direção e à administração superior, exigindo-se bacharelado em Direito para os oficiais da Polícia Militar.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 15, I. A flexibilização para outra graduação refere-se aos oficiais dos Corpos de Bombeiros, conforme a lei local.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">07</span><p>Os integrantes do Quadro de Oficiais Especialistas poderão ser promovidos até o posto de coronel.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 15, II. A promoção é admitida até tenente-coronel.</div></article>
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">08</span><p>Os oficiais do Quadro de Oficiais de Saúde possuem emprego obrigatório e exclusivo na área de saúde das corporações.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 15, III. A exclusividade está expressamente prevista.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">09</span><p>O Quadro de Praças assegura progressão até o posto de segundo-tenente.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 15, V. A progressão do QP vai até a graduação de subtenente.</div></article>
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">10</span><p>O QPRR destina-se às praças da reserva remunerada e às praças reformadas.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 15, VI. A assertiva reproduz a destinação do quadro.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">11</span><p>Todos os candidatos, inclusive civis sem vínculo com a instituição, estão dispensados de limite de idade no concurso para ingresso no QOEM.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 15, § 2º vigente. A dispensa é dirigida aos integrantes da instituição militar.</div></article>
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">12</span><p>O tempo de atividade militar e determinados cursos realizados na instituição militar do concurso serão contados como títulos, segundo a pontuação prevista no edital.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 15, § 3º. A regra alcança formação, aperfeiçoamento e especialização.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">13</span><p>A criação do Quadro de Oficial Temporário e do Quadro de Praça Temporário é obrigatória para todas as corporações.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 15, § 4º. A instituição é facultativa: “a critério das corporações, poderão”.</div></article>
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">14</span><p>O sistema de ensino militar poderá incluir colégios militares de ensino fundamental e médio e cursos de graduação e pós-graduação.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 16. A lei contempla ensino básico, graduação e pós-graduação.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">15</span><p>Os cursos do sistema de ensino militar possuem automaticamente plena equivalência com cursos de universidades públicas, independentemente de requisitos do Ministério da Educação.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 16. A equivalência depende do atendimento aos requisitos do MEC.</div></article>
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">16</span><p>Os cursos de aperfeiçoamento ou especialização poderão ser realizados em unidade de ensino militar ou em instituições públicas conveniadas, no País ou no exterior.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 16, § 1º, II. A assertiva reproduz a regra.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">17</span><p>No CFO, o aprovado ingressa como aspirante a oficial e, após o curso, é promovido a cadete.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 16, § 2º, I, “a”. A ordem correta é ingresso como cadete e habilitação à promoção a aspirante a oficial.</div></article>
+<article class="quiz-item" data-answer="certo"><div class="quiz-q"><span class="quiz-num">18</span><p>O Curso de Aperfeiçoamento de Oficiais destina-se aos capitães e habilita à promoção ao posto de major.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 16, § 2º, I, “b”.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">19</span><p>O CCEM destina-se exclusivamente aos majores do QOEM, não alcançando tenentes-coronéis nem oficiais do QOS.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 16, § 2º, I, “c”. O curso alcança majores e tenentes-coronéis do QOEM e do QOS.</div></article>
+<article class="quiz-item" data-answer="errado"><div class="quiz-q"><span class="quiz-num">20</span><p>O Curso de Aperfeiçoamento de Praças destina-se aos terceiros-sargentos e habilita à promoção a segundo-sargento.</p></div><div class="quiz-actions"><button class="quiz-btn" data-choice="certo" type="button">CERTO</button><button class="quiz-btn" data-choice="errado" type="button">ERRADO</button></div><div class="feedback">Art. 16, § 2º, II, “c”. O CAP destina-se aos segundos-sargentos e habilita à promoção a primeiro-sargento.</div></article>
+</div>
+<div aria-live="polite" class="mission-result" id="missionResult"><div class="mission-emblem" id="missionEmblem">✓</div><h3 id="missionTitle">Missão cumprida</h3><div class="mission-score-big" id="missionScore">0%</div><p id="missionMessage"></p><div class="mission-details"><span id="missionHits"></span><span>Meta: 14 de 20</span><span id="missionStatus"></span></div></div>
+</div></div></section>
+<section class="section" data-searchable="" id="flashcards"><div class="panel"><div class="panel-body"><div class="section-heading"><span class="index">10 • Revisão ativa</span><h2>Flashcards</h2><p>Clique em cada cartão para revisar antes de uma nova tentativa.</p></div><div class="flash-grid">
+<div class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Art. 14</small><h3>Como deve ser o merecimento?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><p>Baseado em parâmetros objetivos.</p></div></div></div>
+<div class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Art. 14</small><h3>Quais promoções especiais?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><p>Bravura, post mortem, inatividade e ressarcimento de preterição.</p></div></div></div>
+<div class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Art. 15</small><h3>Qual o limite do QOE?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><p>Tenente-coronel.</p></div></div></div>
+<div class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Art. 15</small><h3>Até onde progride o QP?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><p>Até subtenente.</p></div></div></div>
+<div class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Art. 15, § 2º</small><h3>Quem não tem limite de idade?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><p>Os integrantes da instituição militar no concurso para o QOEM.</p></div></div></div>
+<div class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Art. 16</small><h3>Equivalência é automática?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><p>Não. Depende dos requisitos do MEC.</p></div></div></div>
+<div class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Art. 16</small><h3>CAO conduz a qual posto?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><p>Major.</p></div></div></div>
+<div class="flashcard" tabindex="0"><div class="flash-inner"><div class="flash-face"><small>Art. 16</small><h3>CAP: origem e destino?</h3><span class="flash-hint">Clique para virar</span></div><div class="flash-face flash-back"><small>Resposta</small><p>Segundo-sargento → primeiro-sargento.</p></div></div></div>
+</div></div></div></section>
+<section class="section"><div class="panel"><div class="footer-card"><strong>Arts. 14 a 16 — Lei Orgânica Nacional</strong><p>Progressão, quadros e ensino militar com missão final de aprovação.</p><div class="signature">Professor <span>Thiago Oliveira</span> • PMMA</div></div></div></section>
+</main></div><div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const toast=(msg)=>{const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2600)};
+const savedTheme=localStorage.getItem('pmma-arts14-16-theme');if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+$('#themeBtn').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('pmma-arts14-16-theme',next);toast('Tema '+(next==='dark'?'escuro':'claro')+' ativado.')});
+$('#printBtn').addEventListener('click',()=>window.print());
+$('#menuBtn').addEventListener('click',()=>{const open=$('#sidebar').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',open)});
+$$('.nav-link').forEach(a=>a.addEventListener('click',()=>$('#sidebar').classList.remove('open')));
+$('#expandBtn').addEventListener('click',()=>{const ds=$$('details');const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);toast(open?'Explicações abertas.':'Explicações fechadas.')});
+function updateProgress(){const d=document.documentElement;const max=d.scrollHeight-innerHeight;const pct=max>0?Math.min(100,Math.max(0,scrollY/max*100)):0;$('#progressBar').style.width=pct+'%';$('#progressText').textContent=Math.round(pct)+'%'}
+addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
+const sections=$$('section[id]'),navLinks=$$('.nav-link');const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-28% 0px -62% 0px',threshold:0});sections.forEach(s=>observer.observe(s));
+const search=$('#searchInput');search.addEventListener('input',()=>{const term=search.value.trim().toLowerCase();$$('[data-searchable]').forEach(el=>el.classList.toggle('hidden-search',!!term&&!el.textContent.toLowerCase().includes(term)))});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus()}if((e.key==='d'||e.key==='D')&&!/input|textarea/i.test(document.activeElement.tagName))$('#themeBtn').click();if((e.key==='p'||e.key==='P')&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();window.print()}});
+let timerMinutes=25,timerSeconds=1500,timerId=null;const timerDisplay=$('#timerDisplay'),timerStatus=$('#timerStatus'),timerRing=$('#timerRing');
+function renderTimer(){const m=Math.floor(timerSeconds/60),s=timerSeconds%60;timerDisplay.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function stopTimer(){clearInterval(timerId);timerId=null;timerRing.classList.remove('running')}
+$('#timerStart').addEventListener('click',()=>{if(timerId)return;timerStatus.textContent='Sessão em andamento. Mantenha o foco.';timerRing.classList.add('running');timerId=setInterval(()=>{timerSeconds--;renderTimer();if(timerSeconds<=0){stopTimer();timerStatus.textContent='Sessão concluída. Inicie a missão.';toast('Sessão de estudo concluída!')}},1000)});
+$('#timerPause').addEventListener('click',()=>{stopTimer();timerStatus.textContent='Sessão pausada.'});
+$('#timerReset').addEventListener('click',()=>{stopTimer();timerSeconds=timerMinutes*60;renderTimer();timerStatus.textContent='Cronômetro reiniciado.'});
+$$('.timer-presets button').forEach(b=>b.addEventListener('click',()=>{stopTimer();$$('.timer-presets button').forEach(x=>x.classList.remove('active'));b.classList.add('active');timerMinutes=Number(b.dataset.minutes);timerSeconds=timerMinutes*60;renderTimer();timerStatus.textContent='Tempo selecionado: '+timerMinutes+' minutos.'}));renderTimer();
+const caseData={
+interior:{t:'Art. 14 — lotação não impede a progressão',p:'O militar lotado no interior participa da progressão conforme os mesmos requisitos legais. A lotação não pode, isoladamente, afastá-lo.'},
+qoe:{t:'Art. 15, II — limite no QOE',p:'O oficial especialista poderá ser promovido até tenente-coronel. O texto nacional não autoriza progressão até coronel nesse quadro.'},
+idade:{t:'Art. 15, § 2º — integrante da instituição',p:'O praça integrante da PMMA não terá limite de idade para o concurso público de ingresso no QOEM. A regra não é redigida como dispensa geral para candidatos externos.'},
+curso:{t:'Art. 16, § 1º — curso de formação',p:'Curso de formação deve ser realizado em instituição de ensino militar. A possibilidade de instituição pública conveniada refere-se a aperfeiçoamento ou especialização.'}};
+$$('.scenario-tab').forEach(b=>b.addEventListener('click',()=>{$$('.scenario-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');const d=caseData[b.dataset.case];$('#caseOutput').innerHTML='<strong>'+d.t+'</strong><p>'+d.p+'</p>'}));
+let correct=0,answered=0;const total=20,passMark=14;
+function renderScore(){$('#scoreCorrect').textContent=correct;$('#scoreAnswered').textContent=answered;$('#missionProgressFill').style.width=(answered/total*100)+'%'}
+function confetti(){for(let i=0;i<48;i++){const p=document.createElement('i');p.className='confetti-piece';p.style.left=Math.random()*100+'vw';p.style.setProperty('--dur',(2.2+Math.random()*2.2)+'s');p.style.setProperty('--drift',(-120+Math.random()*240)+'px');p.style.background=['var(--gold)','var(--green)','var(--blue)','var(--gold-2)'][i%4];document.body.appendChild(p);setTimeout(()=>p.remove(),5000)}}
+function finishMission(){const pct=Math.round(correct/total*100),passed=correct>=passMark,res=$('#missionResult');res.className='mission-result show '+(passed?'success':'fail');$('#missionEmblem').textContent=passed?'✓':'!';$('#missionTitle').textContent=passed?'MISSÃO CUMPRIDA':'MISSÃO NÃO CONCLUÍDA';$('#missionScore').textContent=pct+'%';$('#missionHits').textContent=correct+' acertos em '+total;$('#missionStatus').textContent=passed?'Aprovado na missão':'Abaixo da meta';$('#missionMessage').textContent=passed?'Você atingiu a meta mínima de 70%. Excelente trabalho: prossiga para o próximo bloco da Lei Orgânica.':'Você ficou abaixo de 70%. Revise os comentários, leia novamente os arts. 14 a 16 e reinicie a missão.';res.scrollIntoView({behavior:'smooth',block:'center'});if(passed){confetti();toast('Missão cumprida!')}else toast('Missão não concluída. Revise e leia novamente.')}
+$$('.quiz-item').forEach(item=>{const buttons=[...item.querySelectorAll('.quiz-btn')],feedback=item.querySelector('.feedback');buttons.forEach(btn=>btn.addEventListener('click',()=>{if(item.dataset.done)return;item.dataset.done='1';answered++;const ok=btn.dataset.choice===item.dataset.answer;if(ok)correct++;buttons.forEach(b=>{b.disabled=true;b.classList.toggle('selected',b===btn)});feedback.classList.add('show',ok?'ok':'no');renderScore();if(answered===total)finishMission()}))});
+$('#resetQuiz').addEventListener('click',()=>{correct=0;answered=0;renderScore();$$('.quiz-item').forEach(item=>{delete item.dataset.done;item.querySelectorAll('.quiz-btn').forEach(b=>{b.disabled=false;b.classList.remove('selected')});item.querySelector('.feedback').className='feedback'});$('#missionResult').className='mission-result';toast('Missão reiniciada. Boa sorte!')});renderScore();
+$$('.flashcard').forEach(card=>{const flip=()=>card.classList.toggle('flipped');card.addEventListener('click',flip);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})});
+</script>
+</body></html>
